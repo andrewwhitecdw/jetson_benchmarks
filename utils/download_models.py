@@ -15,9 +15,7 @@ def unzip_model_files(model_name,save_dir):
     cmd = 'unzip -qq'+" " +str(model_file_path)+" "+'-d'+" "+save_dir
     args = shlex.split(cmd)
     subprocess.call(args)
-    cmd_rm = 'rm -rf'+" "+model_file_path
-    args_rm = shlex.split(cmd_rm)
-    subprocess.call(args_rm)
+    os.remove(model_file_path)
 
 def download_argparser():
     parser = argparse.ArgumentParser(description='Download Models from DropBox')
