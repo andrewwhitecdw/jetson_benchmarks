@@ -155,7 +155,6 @@ class read_write_data():
         for models in range(0,len(latency_each_model)):
             fps.append(latency_each_model[models][len(latency_each_model[0]) - 2])
             name.append(latency_each_model[models][len(latency_each_model[0]) - 1])
-        plt.bar(name, fps)
         plt.figure(figsize=(20, 7))
         plt.bar(name, fps, color='Green')
         plt.ylabel('FPS')
