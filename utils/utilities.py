@@ -99,15 +99,12 @@ class utilities():
             self.write_internal_register(freq_register_dla1, frequency)
 
     def read_internal_register(self, register, device):            
-        reg_read = open(register, "r")
-        reg_value = reg_read.read().rstrip("\n")
-        reg_read.close()
-        return reg_value
+        with open(register, "r") as reg_read:
+            return reg_read.read().rstrip("\n")
 
     def write_internal_register(self, register, value):
-        reg_write = open(register, "w")
-        reg_write.write("%s" % value)
-        reg_write.close()
+        with open(register, "w") as reg_write:
+            reg_write.write("%s" % value)
 
     def clear_ram_space(self):
         cmd_0 = str("sh" + " " + "-c")
