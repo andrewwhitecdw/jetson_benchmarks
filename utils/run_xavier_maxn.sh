@@ -8,3 +8,4 @@ else
  
 echo $password | sudo -S nvpmodel -m0
 echo $password | sudo -S jetson_clocks
+fi
