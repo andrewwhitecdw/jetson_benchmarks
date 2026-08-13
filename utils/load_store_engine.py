@@ -128,7 +128,7 @@ class load_store_engine():
         for e_id in range(0, self.num_devices):
             load_file = os.path.join(self.model_path, models[e_id] + '.txt')
             load_output = open(load_file, 'w')
-            _load_threads = threading.Thread(target=self.load_engine(commands[e_id], models[e_id], load_output))
+            _load_threads = threading.Thread(target=self.load_engine, args=(commands[e_id], models[e_id], load_output))
             load_threads.append(_load_threads)
             load_file_list.append(load_output)
             time.sleep(10)# Load memory
