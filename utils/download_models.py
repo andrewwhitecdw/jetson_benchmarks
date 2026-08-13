@@ -33,45 +33,45 @@ def main():
     downloader_args = download_argparser()
     csv_file = downloader_args.csv_file_path
     save_dir = downloader_args.save_dir
+    df = pd.read_csv(csv_file)
     if downloader_args.all:
-        len_csv = len(pd.read_csv(csv_file))
-        for read_index in range (0,len_csv):
-            url = pd.read_csv(csv_file)['URL'][read_index]
-            framework = pd.read_csv(csv_file)['FrameWork'][read_index]
-            model_name = pd.read_csv(csv_file)['ModelName'][read_index]
+        for read_index in range(len(df)):
+            url = df['URL'].iloc[read_index]
+            framework = df['FrameWork'].iloc[read_index]
+            model_name = df['ModelName'].iloc[read_index]
             if framework == 'onnx':
                 download_models(str(url), save_dir)
                 unzip_model_files(model_name=model_name, save_dir=save_dir)
             else:
                 download_models(str(url), save_dir)
     elif downloader_args.model_name == 'inception_v4':
-        url = pd.read_csv(csv_file)['URL'][0]
+        url = df['URL'].iloc[0]
         download_models(url, save_dir)
     elif downloader_args.model_name == 'vgg19':
-        url = pd.read_csv(csv_file)['URL'][1]
+        url = df['URL'].iloc[1]
         download_models(url, save_dir)
     elif downloader_args.model_name == 'super_resolution':
-        url = pd.read_csv(csv_file)['URL'][2]
-        model_name = pd.read_csv(csv_file)['ModelName'][2]
+        url = df['URL'].iloc[2]
+        model_name = df['ModelName'].iloc[2]
         download_models(str(url), save_dir)
         unzip_model_files(model_name=model_name, save_dir=save_dir)
     elif downloader_args.model_name == 'unet':
-        url = pd.read_csv(csv_file)['URL'][3]
+        url = df['URL'].iloc[3]
         download_models(url, save_dir)
     elif downloader_args.model_name == 'pose_estimation':
-        url = pd.read_csv(csv_file)['URL'][4]
+        url = df['URL'].iloc[4]
         download_models(url, save_dir)
     elif downloader_args.model_name == 'tiny-yolov3':
-        url = pd.read_csv(csv_file)['URL'][5]
-        model_name = pd.read_csv(csv_file)['ModelName'][5]
+        url = df['URL'].iloc[5]
+        model_name = df['ModelName'].iloc[5]
         download_models(str(url), save_dir)
         unzip_model_files(model_name=model_name, save_dir=save_dir)
     elif downloader_args.model_name == 'resnet':
-        url = pd.read_csv(csv_file)['URL'][6]
+        url = df['URL'].iloc[6]
         download_models(url, save_dir)
     elif downloader_args.model_name == 'ssd-mobilenet-v1':
-        url = pd.read_csv(csv_file)['URL'][7]
-        model_name = pd.read_csv(csv_file)['ModelName'][7]
+        url = df['URL'].iloc[7]
+        model_name = df['ModelName'].iloc[7]
         download_models(str(url), save_dir)
         unzip_model_files(model_name=model_name, save_dir=save_dir)
 
