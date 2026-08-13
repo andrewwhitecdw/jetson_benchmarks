@@ -1,4 +1,5 @@
-from utils import load_store_engine, read_write_data, utilities
+from utils import read_write_data, utilities
+from utils.load_store_engine import load_store_engine
 import time
 import subprocess
 
