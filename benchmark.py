@@ -52,77 +52,28 @@ def main():
         if args.plot:
             benchmark_data.plot_perf(latency_each_model)
 
-    elif args.model_name == 'inception_v4':
-        model = run_benchmark_models(csv_file_path=csv_file_path, model_path=model_path, precision=precision, benchmark_data=benchmark_data)
-        download_err = model.execute(read_index=0)
-        if not download_err:
-            _, error_log = model.report()
-            if not error_log:
-                model.remove()
-
-    elif args.model_name == 'vgg19':
-        model = run_benchmark_models(csv_file_path=csv_file_path, model_path=model_path, precision=precision, benchmark_data=benchmark_data)
-        download_err = model.execute(read_index=1)
-        if not download_err:
-            _, error_log = model.report()
-            if not error_log:
-                model.remove()
-
-    elif args.model_name == 'super_resolution':
-        model = run_benchmark_models(csv_file_path=csv_file_path, model_path=model_path, precision=precision, benchmark_data=benchmark_data)
-        download_err = model.execute(read_index=2)
-        if not download_err:
-            _, error_log = model.report()
-            if not error_log:
-                model.remove()
-
-    elif args.model_name == 'unet':
-        model = run_benchmark_models(csv_file_path=csv_file_path, model_path=model_path, precision=precision, benchmark_data=benchmark_data)
-        download_err = model.execute(read_index=3)
-        if not download_err:
-            _, error_log = model.report()
-            if not error_log:
-                model.remove()
-
-    elif args.model_name == 'pose_estimation':
-        model = run_benchmark_models(csv_file_path=csv_file_path, model_path=model_path, precision=precision, benchmark_data=benchmark_data)
-        download_err = model.execute(read_index=4)
-        if not download_err:
-            _, error_log = model.report()
-            if not error_log:
-                model.remove()
-
-    elif args.model_name == 'tiny-yolov3':
-        model = run_benchmark_models(csv_file_path=csv_file_path, model_path=model_path, precision=precision, benchmark_data=benchmark_data)
-        download_err = model.execute(read_index=5)
-        if not download_err:
-            _, error_log = model.report()
-            if not error_log:
-                model.remove()
-
-    elif args.model_name == 'resnet':
-        model = run_benchmark_models(csv_file_path=csv_file_path, model_path=model_path, precision=precision, benchmark_data=benchmark_data)
-        download_err = model.execute(read_index=6)
-        if not download_err:
-            _, error_log = model.report()
-            if not error_log:
-                model.remove()
-
-    elif args.model_name == 'ssd-mobilenet-v1':
-        model = run_benchmark_models(csv_file_path=csv_file_path, model_path=model_path, precision=precision, benchmark_data=benchmark_data)
-        download_err = model.execute(read_index=7)
-        if not download_err:
-            _, error_log = model.report()
-            if not error_log:
-                model.remove()
-            
-    elif args.model_name == 'ssd-resnet34':
-        model = run_benchmark_models(csv_file_path=csv_file_path, model_path=model_path, precision=precision, benchmark_data=benchmark_data)
-        download_err = model.execute(read_index=8)
-        if not download_err:
-            _, error_log = model.report()
-            if not error_log:
-                model.remove()
+    else:
+        # Map supported individual model names to their CSV row index.
+        model_index_map = {
+            'inception_v4': 0,
+            'vgg19': 1,
+            'super_resolution': 2,
+            'unet': 3,
+            'pose_estimation': 4,
+            'tiny-yolov3': 5,
+            'resnet': 6,
+            'ssd-mobilenet-v1': 7,
+            'ssd-resnet34': 8,
+        }
+        if args.model_name in model_index_map:
+            model = run_benchmark_models(csv_file_path=csv_file_path, model_path=model_path, precision=precision, benchmark_data=benchmark_data)
+            download_err = model.execute(read_index=model_index_map[args.model_name])
+            if not download_err:
+                _, error_log = model.report()
+                if not error_log:
+                    model.remove()
+        else:
+            raise ValueError(f"Unsupported model_name: {args.model_name}")
 
     system_check.clear_ram_space()
     system_check.set_jetson_fan(0)
